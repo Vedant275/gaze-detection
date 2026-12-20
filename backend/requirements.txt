@@ -1,0 +1,13 @@
+Flask>=3.0.0
+Flask-CORS>=4.0.0
+opencv-python==4.13.0.92
+joblib==1.5.3
+numpy==2.0.2
+pandas==2.3.3
+scikit-learn==1.6.1
+mediapipe==0.10.11
+opencv-python>=4.13.0
+joblib>=1.5.3
+numpy>=2.0.2
+pandas>=2.3.3
+scikit-learn>=1.6.1

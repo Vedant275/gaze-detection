@@ -1,0 +1,219 @@
+Gaze Detection & Proctoring System
+Comprehensive System Architecture, Detection Matrix & Resource Blueprint
+Target Platform: Python / Computer Vision (OpenCV +
+MediaPipe)
+Document Type: System Reference
+Design
+1. Introduction & Overview
+This technical blueprint provides an exhaustive analysis of the  AI-Driven Online Proctoring and Gaze
+Detection  System.  The  core  architecture  uses  real-time  computer  vision  streams  to  analyze  human
+behavioral  patterns,  detect  common  anomalies  associated  with  academic  dishonesty,  and  generate
+structured, tamper-proof compliance logs. 
+By  isolating  logic  layers  into  specialized  detection  fields—ranging  from  basic  geometry  metrics  like  iris
+placement up to neural object identification frames—the project balances light memory footprint with reliable
+evaluation metrics. This document acts as a clear map of what is evaluated, how the telemetry pipelines are
+stitched together, and how system memory is allocated across runtime loops. 
+2. Proctoring Detection & Linkage Matrix
+The table below provides a comprehensive map of the human actions monitored by the proctoring agent, the
+concrete engineering indicators used to flag them, the backend comparison logic applied, and their respective
+runtime resource classifications. 
+Malpractice/
+Behavior
+Detected
+Linked Technical
+Indicator
+How It Is Linked (Logic & Code
+Framework)
+Memory /
+Resource
+Cost
+Horizontal Gaze
+Deviation
+(Looking left or right
+off-screen)
+Iris Center to Canthi
+Distance Ratio
+Stitches MediaPipe Iris landmark points.
+Calculates Euclidean distance from the iris
+center to the inner and outer eye corners
+(canthi). If the ratio drops below 0.35 or
+exceeds 0.65 for over 30 consecutive
+frames, an anomaly is flagged.
+LOW
+~12 MB RAM
+Light
+geometry
+Technical Architecture Report | Gaze Detection Project Page 1
+Vertical Gaze
+Deviation
+(Looking up/down at
+materials)
+Eyelid Aperture to Iris
+Vertical Ratio
+Measures the position of the iris boundary
+against the upper and lower eyelid margins.
+Persistent upward positioning indicates
+reading external notes placed high, while
+extreme dips indicate looking down at
+laptops or secondary sheets.
+LOW
+~12 MB RAM
+Landmark
+vector
+Head Pose
+Rotation
+(Turning head
+completely away)
+3D Perspective-n-Point
+(PnP) Vector Solution
+Links 2D facial landmarks (nose tip, chin,
+eye corners) with a generic 3D human head
+mesh model. Passes coordinates to 
+cv2.solvePnP() to resolve Yaw, Pitch,
+and Roll angles. Triggers alerts if Yaw
+deviates beyond ±25° or Pitch beyond ±20°.
+MEDIUM
+~25 MB RAM
+Matrix math
+Student Absence
+(Leaving the
+proctoring desk)
+Zero-Face Landmark
+Count Exception
+Monitors frame return arrays from the
+detector backend. If the detected face
+element matrix is null or returns 0 verified
+regions for more than a 3-second buffer, it
+logs a "Missing Candidate" exception event.
+LOW
+Minimal
+Integer check
+Impersonation /
+Multiple Faces
+(Secondary person
+in room)
+Multi-Bounding-Box
+Tracking Matrix
+Evaluates total spatial clusters within the
+frame structure. If face array dimensions
+scale greater than 1, coordinates of
+secondary faces are extracted. Triggers
+immediate threat flag for secondary
+assistance or crowd presence.
+MEDIUM
+~30 MB RAM
+Array scaling
+Forbidden
+Objects
+(Mobile phones,
+books, tablets)
+YOLO/SSD Tensor
+Bounding Box Class
+Labels
+Passes downscaled RGB frames directly
+into a lightweight, deep learning classifier
+(e.g., YOLO Nano). Matches bounding
+contours with indexed classes (ID 67: cell
+phone, ID 73: book). Flags presence
+instantly with confidence metrics.
+HIGH
+~90-140 MB
+Neural
+weight
+inference
+Key Implementation Note:
+The system uses consecutive-frame confirmation window thresholds instead of instantaneous frame triggers. This
+filtering strategy isolates natural biological blinks or spontaneous micro-movements, preventing false positive flags
+in clean logs.
+Technical Architecture Report | Gaze Detection Project Page 2
+3. Memory Footprint & Technical Resource Allocation
+To  ensure  the  proctoring  system  can  run  efficiently  on  student  machines  alongside  exams,  resource
+constraints must be carefully prioritized. Below is the technical runtime memory allocation profile: 
+Primary Execution Runtime & Frame Buffer (Memory: ~35 MB - 50 MB)
+Allocated to OpenCV frame capture arrays. Holds the raw 640x480 input stream matrices in memory
+alongside two processing copies (BGR to RGB color conversion spaces and downscaled grey arrays for
+fast threshold tracking blocks). 
+Landmark & Mesh Regression Weights (Memory: ~18 MB - 25 MB)
+Allocated directly to localized mesh pipeline caches. This runtime pipeline relies on a dense matrix
+topology containing structural weights used to track up to 468 discrete landmark vectors mapping out facial
+symmetry structures in 3D projection spaces. 
+Object Model Memory Anchor (Memory: ~80 MB - 120 MB)
+Allocated solely if deep neural network inference (YOLO/ONNX) is activated for physical tool detection.
+This anchors frozen weight matrices inside memory registers to handle object search patterns across
+bounding tracks. 
+4. Core File Generation & Data Lineage Mapping
+The codebase handles multi-stage extraction transitions, passing system state modifications out from live
+runtime loops directly into archival flat-files. This process determines exactly what files are generated from
+specific code blocks: 
+Origin/Source
+Layer
+Processing Engine /
+Module
+Generated Target File Content & Practical
+Purpose
+Live Frame Vectors &
+Coordinates
+gaze_detector.py /
+Core Frame Loop
+gaze_telemetry_log.csvSaves timestamps,
+raw X-Y coordinate
+offsets, facial aspect
+ratios, and iris ratio
+vectors for historical
+timeline processing.
+Consecutive Trigger
+Breach Thresholds
+anomaly_engine.py /
+Evaluation Module
+proctoring_alerts.jsonCompiles high-
+severity violation
+structures, capturing
+anomaly codes,
+timestamp indexes,
+and risk classification
+parameters for
+immediate reporting.
+• 
+• 
+• 
+Technical Architecture Report | Gaze Detection Project Page 3
+High-Risk Detection
+Bounding Vectors
+snapshot_manager.py /
+Capture Tool
+/violations/
+frame_[timestamp].jpg
+Stores standalone
+compressed frames
+of visual proof (e.g.,
+phone in frame or
+looking away) for
+audit validation.
+End-of-Session
+Aggregate Arrays
+report_generator.py /
+Summary Module
+exam_session_summary.txtGenerates a clean,
+human-readable
+structural audit
+scorecard containing
+overall validation
+grades, duration
+metrics, and flagged
+violations.
+5. Key Systems Pipeline Sequence
+To  visualize  how  code  executions  transition  smoothly  across  separate  modules  without  locking  memory
+threads, the tracking system uses a standard sequential flow: 
+Ingestion Phase: OpenCV opens the local device video thread, streaming frame matrices directly into
+temporary memory queues.
+Landmark Mapping Phase: MediaPipe pipelines process the frames, extracting iris and face coordinates
+while immediately discarding the heavy raw image matrices.
+Evaluation Phase: The system computes geometrical ratios and checks threshold limits using algebraic
+operations to determine if limits have been breached.
+Logging Phase: Telemetry metrics are piped to local CSV files, while high-risk anomaly exceptions trigger
+background image saves to disk.
+1. 
+2. 
+3. 
+4. 
+Technical Architecture Report | Gaze Detection Project Page 4

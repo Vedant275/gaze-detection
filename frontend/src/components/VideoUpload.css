@@ -1,0 +1,295 @@
+/* ── Root & layout ───────────────────────────────────────────────────── */
+.vu-root {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  color: #e2e8f0;
+}
+
+/* ── Calibration status banner ───────────────────────────────────────── */
+.vu-banner {
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid;
+}
+.vu-banner--ok   { background: #052e16; border-color: #166534; color: #4ade80; }
+.vu-banner--warn { background: #431407; border-color: #92400e; color: #fbbf24; }
+
+/* ── Upload card ─────────────────────────────────────────────────────── */
+.vu-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vu-title    { margin: 0; font-size: 22px; font-weight: 700; color: #f1f5f9; }
+.vu-subtitle { margin: 0; font-size: 14px; color: #94a3b8; }
+
+/* ── Drop zone ───────────────────────────────────────────────────────── */
+.vu-dropzone {
+  border: 2px dashed #475569;
+  border-radius: 12px;
+  padding: 36px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  background: #0f172a;
+}
+.vu-dropzone:hover     { border-color: #6366f1; background: #1e1b4b; }
+.vu-dropzone--active   { border-color: #6366f1; background: #1e1b4b; }
+.vu-dropzone--selected { border-color: #22c55e; background: #052e16; border-style: solid; }
+
+.vu-file-hidden { display: none; }
+.vu-drop-icon   { font-size: 40px; margin-bottom: 8px; }
+.vu-drop-name   { margin: 0; font-size: 15px; font-weight: 600; color: #f1f5f9; }
+.vu-drop-hint   { margin: 0; font-size: 14px; color: #94a3b8; }
+.vu-drop-meta   { margin: 4px 0 0; font-size: 12px; color: #64748b; }
+.vu-link        { color: #818cf8; text-decoration: underline; }
+
+/* ── Buttons ─────────────────────────────────────────────────────────── */
+.vu-btn {
+  padding: 11px 24px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.vu-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.vu-btn:not(:disabled):hover { opacity: 0.88; transform: translateY(-1px); }
+
+.vu-btn--primary   { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; align-self: flex-start; }
+.vu-btn--secondary { background: #1e293b; border: 1px solid #475569; color: #cbd5e1; }
+
+/* ── Progress bar ────────────────────────────────────────────────────── */
+.vu-progress-wrap  { display: flex; flex-direction: column; gap: 8px; }
+.vu-progress-bar   { height: 8px; background: #1e293b; border-radius: 99px; overflow: hidden; }
+.vu-progress-fill  {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+.vu-progress-label { font-size: 13px; color: #94a3b8; margin: 0; }
+
+/* ── Error ───────────────────────────────────────────────────────────── */
+.vu-error {
+  background: #450a0a;
+  border: 1px solid #7f1d1d;
+  color: #fca5a5;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+/* ── Summary stat cards ──────────────────────────────────────────────── */
+.vu-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.vu-stat-card {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  border: 1px solid #334155;
+  transition: transform 0.15s;
+}
+.vu-stat-card:hover { transform: translateY(-2px); }
+
+.vu-stat-num { font-size: 28px; font-weight: 800; line-height: 1; }
+.vu-stat-lbl { font-size: 12px; color: #94a3b8; font-weight: 500; }
+
+.vu-stat-card--green  .vu-stat-num { color: #4ade80; }
+.vu-stat-card--red    .vu-stat-num { color: #f87171; }
+.vu-stat-card--blue   .vu-stat-num { color: #60a5fa; }
+.vu-stat-card--orange .vu-stat-num { color: #fb923c; }
+.vu-stat-card--purple .vu-stat-num { color: #a78bfa; }
+.vu-stat-card--gray   .vu-stat-num { color: #94a3b8; }
+
+/* ── Direction pills ─────────────────────────────────────────────────── */
+.vu-dir-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vu-pill {
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 1px solid;
+  font-size: 13px;
+  font-weight: 500;
+  background: transparent;
+}
+
+/* ── Results layout: video + log pane ───────────────────────────────── */
+.vu-results-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+  .vu-results-layout { grid-template-columns: 1fr; }
+}
+
+/* ── Video pane ──────────────────────────────────────────────────────── */
+.vu-video-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.vu-video-player {
+  width: 100%;
+  border-radius: 10px;
+  background: #000;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.vu-download-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── Log pane ────────────────────────────────────────────────────────── */
+.vu-log-pane {
+  display: flex;
+  flex-direction: column;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* ── Tabs ────────────────────────────────────────────────────────────── */
+.vu-tabs {
+  display: flex;
+  border-bottom: 1px solid #1e293b;
+}
+.vu-tab {
+  flex: 1;
+  padding: 13px;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.vu-tab:hover    { background: #1e293b; color: #e2e8f0; }
+.vu-tab--active  { background: #1e293b; color: #818cf8; border-bottom: 2px solid #818cf8; }
+
+/* ── Table ───────────────────────────────────────────────────────────── */
+.vu-table-wrap {
+  overflow-y: auto;
+  max-height: 430px;
+}
+
+.vu-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.vu-table thead {
+  position: sticky;
+  top: 0;
+  background: #1e293b;
+  z-index: 1;
+}
+.vu-table th {
+  padding: 10px 12px;
+  text-align: left;
+  color: #64748b;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #334155;
+}
+.vu-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #1e293b;
+  vertical-align: middle;
+}
+
+.vu-tr {
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.vu-tr:hover    { background: #1e293b; }
+.vu-tr--active  { background: #1e1b4b !important; }
+
+.vu-td-ts {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  color: #a78bfa;
+  white-space: nowrap;
+}
+
+/* ── Zone badge ──────────────────────────────────────────────────────── */
+.vu-zone {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.vu-zone--safe   { background: #052e16; color: #4ade80; }
+.vu-zone--medium { background: #1c1407; color: #fbbf24; }
+.vu-zone--danger { background: #450a0a; color: #f87171; }
+
+/* ── Object pills ────────────────────────────────────────────────────── */
+.vu-obj-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.vu-obj-pill {
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.vu-obj-conf {
+  background: #334155;
+  border-radius: 4px;
+  padding: 0 4px;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* ── Empty state ─────────────────────────────────────────────────────── */
+.vu-empty {
+  padding: 40px 24px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
